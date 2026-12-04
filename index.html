@@ -552,4 +552,53 @@ document.addEventListener('click', function(event) {
 })();
 </script>
 <script src="b2b.js?v=20261119-6"></script>
-<script>document.getElementById('r-team-open').addEventListener('click',()=>document.getElementById('openTeamBuildingWorkshop').click());</script></body></html>
+<script>document.getElementById('r-team-open').addEventListener('click',()=>document.getElementById('openTeamBuildingWorkshop').click());</script>
+<script id="an-contact-visual-viewport">
+/* Keep contact controls in the visible mobile viewport as browser bars resize. */
+(()=>{
+  const media=window.matchMedia('(max-width: 760px)');
+  const wa=document.querySelector('.whatsapp-real');
+  const guide=document.getElementById('an-guide');
+  if(!wa||!guide)return;
+  const original=[wa.getAttribute('style'),guide.getAttribute('style')];
+  let frame=0;
+  function position(){
+    frame=0;
+    if(!media.matches){
+      [wa,guide].forEach((el,i)=>el.setAttribute('style',original[i]||''));
+      return;
+    }
+    const viewport=window.visualViewport;
+    const left=viewport?viewport.offsetLeft:0;
+    const top=viewport?viewport.offsetTop:0;
+    const width=viewport?viewport.width:document.documentElement.clientWidth;
+    const height=viewport?viewport.height:window.innerHeight;
+    [wa,guide].forEach((el,i)=>{
+      const size=i?76:58;
+      const y=top+height-(i?174:76);
+      el.style.setProperty('position','fixed','important');
+      el.style.setProperty('inset','auto','important');
+      el.style.setProperty('left',Math.max(left+8,left+width-size-(i?12:16))+'px','important');
+      el.style.setProperty('top',Math.max(top+8,y)+'px','important');
+      el.style.setProperty('right','auto','important');
+      el.style.setProperty('bottom','auto','important');
+      el.style.setProperty('display',i?'block':'flex','important');
+      el.style.setProperty('visibility','visible','important');
+      el.style.setProperty('opacity','1','important');
+      el.style.setProperty('width',size+'px','important');
+      if(!i)el.style.setProperty('height',size+'px','important');
+    });
+  }
+  function schedule(){if(!frame)frame=requestAnimationFrame(position)}
+  window.addEventListener('resize',schedule,{passive:true});
+  window.addEventListener('pageshow',schedule);
+  if(window.visualViewport){
+    visualViewport.addEventListener('resize',schedule,{passive:true});
+    visualViewport.addEventListener('scroll',schedule,{passive:true});
+  }
+  media.addEventListener('change',schedule);
+  position();
+})();
+</script>
+
+</body></html>
