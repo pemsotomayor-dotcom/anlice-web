@@ -34,3 +34,48 @@ body.anlice-redesign #necesidades .b2b-organizer h3{color:#ffffff!important}
 body.anlice-redesign #necesidades .b2b-organizer p{color:#e3efff!important;opacity:1!important}
 body.anlice-redesign #necesidades .b2b-organizer .btn{background:#ffcf28!important;color:#07356f!important;border:1px solid #ffcf28!important;font-weight:750!important}
 body.anlice-redesign #necesidades .b2b-organizer .btn:hover{background:#ffdc62!important;border-color:#ffdc62!important}
+
+/* Keep contact controls inside the mobile viewport, including device safe areas. */
+@media (max-width: 760px) {
+  body.anlice-redesign .whatsapp-real {
+    position: fixed !important;
+    top: auto !important;
+    left: auto !important;
+    right: max(16px, env(safe-area-inset-right, 0px)) !important;
+    bottom: calc(18px + env(safe-area-inset-bottom, 0px)) !important;
+    display: flex !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    width: 56px !important;
+    height: 56px !important;
+    z-index: 2147483001 !important;
+    pointer-events: auto !important;
+  }
+  body.anlice-redesign #an-guide {
+    position: fixed !important;
+    top: auto !important;
+    left: auto !important;
+    right: max(12px, env(safe-area-inset-right, 0px)) !important;
+    bottom: calc(94px + env(safe-area-inset-bottom, 0px)) !important;
+    display: block !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    z-index: 2147483000 !important;
+  }
+  body.anlice-redesign #an-guide .an-launch {
+    display: block !important;
+    width: 76px !important;
+    height: 76px !important;
+    touch-action: manipulation;
+  }
+  body.anlice-redesign #an-guide .an-panel {
+    width: min(330px, calc(100vw - 28px));
+    max-width: calc(100vw - 28px);
+    max-height: 60vh;
+    max-height: 60svh;
+  }
+  body.anlice-redesign:has(dialog[open]) #an-guide {
+    visibility: hidden !important;
+    pointer-events: none !important;
+  }
+}
