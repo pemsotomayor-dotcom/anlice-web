@@ -1898,3 +1898,25 @@ footer.anlice-footer .footer-bottom { margin-top: 32px; padding-top: 17px; }
   footer.anlice-footer { padding: 36px 22px 96px; }
   footer.anlice-footer .footer-columns { grid-template-columns: 1fr; gap: 28px; }
 }
+
+
+/* Posicionamiento 2026: consultoría empresarial y formación */
+.hero-copy .eyebrow{
+  max-width:100%;
+  font-size:clamp(10px,1vw,14px);
+  line-height:1.45;
+  letter-spacing:.11em;
+  overflow-wrap:anywhere;
+}
+.hero-copy #hero-title{
+  max-width:900px;
+  text-wrap:balance;
+}
+.hero-copy .hero-description{
+  max-width:760px;
+}
+@media(max-width:600px){
+  .hero-copy .eyebrow{font-size:10px;letter-spacing:.09em}
+  .hero-copy #hero-title{font-size:clamp(32px,9vw,42px);line-height:1.12}
+  .hero-copy .hero-description{font-size:16px;line-height:1.55}
+}
